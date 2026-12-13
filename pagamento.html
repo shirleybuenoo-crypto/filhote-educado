@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagamento | Filhote Educado</title>
+<meta name="description" content="Finalize sua compra do Filhote Educado por R$ 27,90 no Pix ou cartão e receba no seu email, em até 48 horas após a confirmação, o guia completo de 30 dias da Sofia, as vídeo-aulas, os checklists imprimíveis e o certificado de formatura.">
+<style>
+:root{--teal:#14786e;--teal-dark:#0d5a52;--coral:#ff7a59;--cream:#fff8ef;--ink:#243b38;--muted:#5b7370}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(160deg,var(--teal),var(--teal-dark));color:#fff;text-align:center;padding:30px 0}
+header h1{font-size:27px;margin-bottom:8px}
+section{padding:26px 0}
+.card{background:#fff;border:1px solid #eadfce;border-radius:16px;padding:22px;margin-bottom:18px}
+.card h2{color:var(--teal-dark);font-size:21px;margin-bottom:12px}
+.resumo{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.resumo>div:last-child{flex-shrink:0;white-space:nowrap}
+.resumo .de{text-decoration:line-through;color:var(--muted)}
+.resumo .por{font-size:30px;font-weight:800;color:var(--teal-dark)}
+.qr{display:block;margin:14px auto;max-width:260px;width:100%}
+.codigo{background:var(--cream);border:1px dashed #d8c9ae;border-radius:12px;padding:12px;font-size:12.5px;word-break:break-all;margin:12px 0}
+.botao{display:block;width:100%;background:var(--coral);color:#fff;border:0;text-decoration:none;text-align:center;font-weight:800;font-size:18px;border-radius:14px;padding:16px 20px;cursor:pointer}
+.botao.secundario{background:var(--teal);font-size:16px;padding:13px 16px;margin-top:10px}
+.botao:disabled{opacity:.6}
+label{display:block;font-weight:700;margin:16px 0 6px;color:var(--teal-dark)}
+input,select{width:100%;padding:14px;border:1px solid #d8c9ae;border-radius:12px;font-size:16px;background:#fff}
+.aviso{display:none;background:#fdecea;border:1px solid #f5c6c0;color:#8c2b21;border-radius:12px;padding:14px;margin-top:16px}
+.aviso.mostrar{display:block}
+.sucesso{display:none;background:#e7f4f1;border:1px solid #bfe0d8;border-radius:16px;padding:22px;margin-top:18px}
+.sucesso.mostrar{display:block}
+.sucesso h3{color:var(--teal-dark);margin-bottom:10px}
+.sucesso .garantia{font-weight:700;margin:12px 0}
+.entrega{background:var(--teal);color:#fff;border-radius:16px;padding:20px}
+footer{background:var(--teal-dark);color:#dff0ec;text-align:center;padding:28px 20px;font-size:14.5px}
+footer a{color:#ffd9cc}
+</style>
+<script>
+const PIXEL_ID = ""; // TODO: colar o ID do pixel novo do Filhote Educado
+function dispararEventoPixel(tipo, nome, dados){ if(!PIXEL_ID || !window.fbq) return; fbq(tipo, nome, dados || {}); }
+if(PIXEL_ID){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', PIXEL_ID); fbq('track','PageView'); }
+</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Quase lá!</h1>
+<p>Escolha como pagar e depois avise a gente no formulário abaixo.</p>
+</div></header>
+
+<section><div class="wrap">
+<div class="card resumo">
+<div><b>Filhote Educado</b><br>Guia completo de 30 dias da Sofia<br>Vídeo-aulas mostrando cada passo<br>Checklists imprimíveis<br>Certificado de formatura do dia 30 com o nome do filhote</div>
+<div style="text-align:right"><span class="de">R$ 59,90</span><div class="por">R$ 27,90</div></div>
+</div>
+
+<div class="card">
+<h2>Pagar com Pix</h2>
+<p>Aponte a câmera do celular para o QR code ou copie o código abaixo. O valor já vem certinho, R$ 27,90.</p>
+<img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAAEC0lEQVR4nO2dTYrjPBCGn/pk6KUMc4AcRb7Bd6RmjjQ3sI7SBwjIy4BMzUI/ltPDLIYO3WmqFsZ28hALiqrSW7Iiyr9Z/O8fQTDSSCONvCM3qbawC1FEiPMuIjPUT2cQkYn2zenzntbIL0k6VVVV2F5UFl/PCGkXWXCqmtrXg2q7fL5xGvlIsoYWdiEkkMVn9OfsVFefkQUgaKaEpeWTn9bIr0VOpyuXieKysk1ZYMrExWXYfmSN4vLH/KaR35j0NyHorRRAuvoMIQHxklsc+vDfNPKbkKqHg2wvWhxpYa95q1ZGAF5V1w/5TSO/E7mXyVatqYHqSG8vTTzaXhS2CaJIm7A93ziNfAyJDpZANTkFr0pQVfqsTTW58bvrc43TyIeSW62rZYFS++jKLuVmSPugHpWDxSEjT1alIa9aiqLQ4xA+o6tvwWiFduktDhk5WMlga7lwqiuuuVRyQ0Jr8zKnupoPGTnaUQCVIBM0cxdzmiNRdWrzISNHm0rKgn0iJFC2GQFXNUbYp0NerJ60TfnZxmnk48g+L8vtrE2/CMm1y0QLQdT8ZnHIyGYTbDMKTgV/nTQulCmZxstNFH8TxSsC+6T41ILRc43TyMeRVaIOmjn0IV176Vwq7nOJHZKzOGTkYWObw+fmUglqOV1SW72nq8/NzZ5rnEY+jqz6UJmN+dzv5SYcccQmqCEI8yEjBxuKaHzuq8xOlXQ5S6NwZD5kZLf7AmilSY7hHIeOg+lDRp6srmz1pzZHlRLzSWhs7gOWy4wcrdU+RznttNTUh9ME1bNzWRwy8rCiD8H2QwWflDg3fYgNJLwJGufrVKTscvCf9bRGfkVymHSVQy+PxvoZ1/plfRGRxSEjB3IX8Bl57a3VohS9TcjSLo/11PXe843TyMeQtW8fUq+uj44Y9d2g1tXv8qLVQ0aOdi8gFtm618+919HaIX2C/1zjNPJxZO+SvSuFoJzltsQIGCdnzzVOIx9H9rWwmbb4tZ7VBhnQHOkQk8yHjBysBZne3Eg9+jSr3fojl1kcMnK05jnUmdcoUfcOfstqxSyXGXmyoV9WVwj1XDb0YZuUvXpbP2TknbU9G/y1iEQaBTQuLypVmHZKnK9I+DUjIGi85E96WiO/Inl+z3Vc8VE+XXsaC+1Tq4eMPNu7DaqOIvr00lBdjm81tZHvbHyR4zz9WvlTHDIfMvKPZNsHDer2HpebyGsCSjdtm8o7+OVV+2j7MRr5NzJe6n6M+nMGevuMeFHV1d9EFm81tZGDHRpjW5g/roA91Ma7xYyWy4w8kzrugyZ125iyg15yKss2lV1kAJDXN8tlRh42Qd9riG1Ggu6Txv+vk5StGAU0zghRnNYvWi4zcjCx/1ow0kgjP5n8DThqB3fKqW/aAAAAAElFTkSuQmCC" alt="QR code Pix de R$ 27,90 para Filhote Educado" width="640" height="640">
+<p><b>Pix copia e cola:</b></p>
+<div class="codigo" id="codigo-pix">00020126360014br.gov.bcb.pix011465126925000129520400005303986540527.905802BR5915FILHOTE EDUCADO6013LAURO FREITAS62070503***63047995</div>
+<button class="botao secundario" type="button" id="copiar-codigo">Copiar código Pix</button>
+<p style="margin-top:16px"><b>Chave Pix:</b></p>
+<div class="codigo" id="chave-pix">65.126.925/0001-29</div>
+<button class="botao secundario" type="button" id="copiar-chave">Copiar chave Pix</button>
+</div>
+
+<div class="card">
+<h2>Pagar no cartão</h2>
+<p>Prefere cartão de crédito? Toque no botão e finalize com segurança.</p>
+<!-- TODO: trocar pelo link SumUp do Filhote Educado (este é o link do Chocolate Premium, provisório) -->
+<a class="botao" style="margin-top:14px" href="https://pay.sumup.com/b2c/X1UU49FEXQ" id="botao-cartao">Pagar no cartão</a>
+</div>
+
+<div class="card">
+<h2>Já pagou? Peça seu material</h2>
+<p>Preencha seus dados para a gente saber para onde enviar o pacote completo: guia, vídeo-aulas, checklists imprimíveis e certificado.</p>
+<form id="form-ja-paguei" action="https://formsubmit.co/oneub.educacao@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Nova compra Filhote Educado">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="produto" value="Filhote Educado">
+<input type="hidden" name="valor" value="R$ 27,90">
+<label for="campo-nome">Seu nome completo</label>
+<input id="campo-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria da Silva" required>
+<label for="campo-email">Seu melhor email</label>
+<input id="campo-email" name="email" type="email" autocomplete="email" placeholder="Ex.: maria@email.com" required>
+<label for="campo-forma">Como você pagou?</label>
+<select id="campo-forma" name="forma_de_pagamento" required>
+<option value="">Selecione</option>
+<option value="Pix">Pix</option>
+<option value="Cartão de crédito">Cartão de crédito</option>
+</select>
+<p style="margin-top:20px"><button class="botao" type="submit" id="botao-ja-paguei">Já paguei, quero meu kit</button></p>
+</form>
+<div class="aviso" id="aviso" role="alert"></div>
+<div class="sucesso" id="sucesso" role="status">
+<h3>Recebido, obrigada pela confiança!</h3>
+<p id="sucesso-texto">Sua compra é segura e o seu pedido já chegou para a gente.</p>
+<p class="garantia">Você recebe o pacote completo no seu email em até 48 horas após a confirmação do pagamento: guia completo de 30 dias da Sofia, vídeo-aulas, checklists imprimíveis e certificado de formatura do dia 30 com o nome do seu filhote. Se não receber em até 48 horas, devolvemos o seu dinheiro.</p>
+<p style="margin-bottom:0">Confira também a caixa de spam ou promoções do seu email e guarde o comprovante do pagamento.</p>
+</div>
+</div>
+
+<div class="entrega">
+<p><b>Entrega por email:</b> em até 48 horas após a confirmação do pagamento, você recebe o pacote completo no seu email: o guia completo de 30 dias da Sofia, as vídeo-aulas mostrando cada passo, os checklists imprimíveis (checklist diário, tabela dos 30 dias, lista de socialização e cartaz de rotina) e o certificado de formatura do dia 30 com o nome do seu filhote. <b>Se não receber em até 48 horas, devolvemos o seu dinheiro.</b></p>
+</div>
+</div></section>
+
+<footer>
+<p><b>Fale conosco:</b> <a href="mailto:oneub.educacao@gmail.com">oneub.educacao@gmail.com</a></p>
+<p style="margin-top:8px">Compra segura. Pagamento por Pix ou cartão.</p>
+<p>Garantia de 7 dias conforme o Código de Defesa do Consumidor.</p>
+<p>Entrega por email em até 48 horas após a confirmação do pagamento. Se não receber o material em até 48 horas no seu email, devolvemos o seu dinheiro.</p>
+<p>Filhote Educado</p>
+</footer>
+
+<script>
+function copiarTexto(id, botao){
+  var texto=document.getElementById(id).textContent.trim();
+  function feito(){ var original=botao.textContent; botao.textContent='Copiado!'; setTimeout(function(){botao.textContent=original;},2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(feito).catch(function(){}); }
+}
+document.getElementById('copiar-codigo').addEventListener('click',function(){copiarTexto('codigo-pix',this);dispararEventoPixel('track','AddPaymentInfo',{content_name:'Filhote Educado',value:27.90,currency:'BRL',forma_pagamento:'pix'});});
+document.getElementById('copiar-chave').addEventListener('click',function(){copiarTexto('chave-pix',this);dispararEventoPixel('track','AddPaymentInfo',{content_name:'Filhote Educado',value:27.90,currency:'BRL',forma_pagamento:'pix'});});
+document.getElementById('botao-cartao').addEventListener('click',function(){dispararEventoPixel('track','AddPaymentInfo',{content_name:'Filhote Educado',value:27.90,currency:'BRL',forma_pagamento:'cartao'});});
+
+var form=document.getElementById('form-ja-paguei');
+form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var nome=document.getElementById('campo-nome').value.trim();
+  var email=document.getElementById('campo-email').value.trim();
+  var forma=document.getElementById('campo-forma').value;
+  var botao=document.getElementById('botao-ja-paguei');
+  var aviso=document.getElementById('aviso');
+  aviso.classList.remove('mostrar');
+  botao.disabled=true; botao.textContent='Enviando...';
+  fetch('https://formsubmit.co/ajax/oneub.educacao@gmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:'Nova compra Filhote Educado',_template:'table',nome:nome,email:email,forma_de_pagamento:forma,produto:'Filhote Educado',valor:'R$ 27,90'})
+  }).then(function(resposta){
+    if(!resposta.ok){ throw new Error('falha no envio'); }
+    return resposta.json();
+  }).then(function(dados){
+    if(!dados || (dados.success !== 'true' && dados.success !== true)){ throw new Error('envio nao confirmado'); }
+    dispararEventoPixel('track','Purchase',{content_name:'Filhote Educado',value:27.90,currency:'BRL',forma_pagamento:forma==='Pix'?'pix':'cartao'});
+    form.style.display='none';
+    document.getElementById('sucesso-texto').textContent='Pronto, '+nome.split(' ')[0]+'! Sua compra é segura e o seu pedido já chegou para a gente. Assim que o pagamento for confirmado, enviamos tudo para o email '+email+'.';
+    var sucesso=document.getElementById('sucesso');
+    sucesso.classList.add('mostrar');
+    sucesso.scrollIntoView({behavior:'smooth',block:'center'});
+  }).catch(function(){
+    botao.disabled=false; botao.textContent='Já paguei, quero meu kit';
+    aviso.textContent='Ops, o envio não completou agora. Aguarde alguns minutos e toque no botão de novo para tentar outra vez. Seus dados continuam preenchidos aqui e o seu pagamento está guardado no comprovante, pode ficar tranquila.';
+    aviso.classList.add('mostrar');
+  });
+});
+</script>
+</body>
+</html>
