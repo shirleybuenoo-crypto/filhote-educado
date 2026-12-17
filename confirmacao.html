@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmação | Filhote Educado</title>
+<meta name="description" content="Deixe seu nome e email para receber o Filhote Educado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0e7c66;--verde-esc:#084c3e;--coral:#ff6b4a;--coral-esc:#e8502f;--amarelo:#ffc53d;--creme:#fff9f0;--tinta:#1d2b28;--cinza:#5b6b67}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.6}
+h1,h2,h3{font-family:Nunito,Inter,sans-serif;line-height:1.15}
+img{max-width:100%;display:block}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{position:relative;color:#fff;text-align:center}
+header .foto{position:absolute;inset:0}
+header .foto img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+header .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,76,62,.35),rgba(6,52,42,.93))}
+header .conteudo{position:relative;padding:120px 0 26px}
+.selo{display:inline-block;background:var(--amarelo);color:#5a3d00;font-family:Nunito;font-weight:900;border-radius:999px;padding:6px 16px;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+header h1{font-size:34px;font-weight:900;margin:14px 0 8px;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+header p{font-size:16.5px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+section{padding:30px 0 40px}
+.card{background:#fff;border-radius:24px;padding:24px;margin-bottom:20px;box-shadow:0 16px 36px rgba(29,43,40,.12)}
+.card h2{color:var(--verde-esc);font-size:22px;font-weight:900;margin-bottom:12px}
+.passo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-family:Nunito;font-weight:900;margin-right:9px;vertical-align:-7px}
+.resumo{overflow:hidden;padding:0}
+.resumo img{aspect-ratio:21/9;width:100%;object-fit:cover;object-position:center 38%}
+.resumo .corpo{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.resumo ul{list-style:none;margin-top:8px;font-size:15px}
+.resumo li{padding:2px 0 2px 26px;position:relative}
+.resumo li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:900}
+.resumo .preco{text-align:right;flex-shrink:0}
+.resumo .de{text-decoration:line-through;color:#c0392b;font-weight:600}
+.resumo .por{font-family:Nunito;font-size:38px;font-weight:900;color:var(--verde);line-height:1.05;white-space:nowrap}
+.resumo .obs{font-size:12.5px;color:var(--cinza)}
+.qr{display:block;margin:16px auto;width:min(260px,100%);max-width:260px;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:16px;border:1.5px solid #f0e2cb;padding:10px;background:#fff}
+.codigo{background:var(--creme);border:1.5px dashed #d8c9ae;border-radius:14px;padding:13px;font-size:12.5px;word-break:break-all;margin:12px 0}
+.botao{display:block;width:100%;background:linear-gradient(180deg,#ff7d5c,var(--coral-esc));color:#fff;border:0;text-decoration:none;text-align:center;font-family:Nunito;font-weight:900;font-size:19px;border-radius:16px;padding:17px 20px;cursor:pointer;box-shadow:0 10px 24px rgba(232,80,47,.38);border-bottom:4px solid #b93a1e}
+.botao.secundario{background:linear-gradient(180deg,#12957c,var(--verde));font-size:16.5px;padding:14px 16px;margin-top:10px;box-shadow:0 8px 20px rgba(14,124,102,.35);border-bottom-color:var(--verde-esc)}
+.botao:disabled{opacity:.6}
+label{display:block;font-weight:700;margin:16px 0 6px;color:var(--verde-esc)}
+input,select{width:100%;padding:15px;border:1.5px solid #e3d5ba;border-radius:14px;font-size:16px;background:#fff;font-family:Inter}
+input:focus,select:focus{outline:2px solid var(--verde);border-color:var(--verde)}
+.aviso{display:none;background:#fdecea;border:1.5px solid #f5c6c0;color:#8c2b21;border-radius:14px;padding:15px;margin-top:16px}
+.aviso.mostrar{display:block}
+.sucesso{display:none;background:#e9f6f2;border:1.5px solid #bfe0d8;border-radius:18px;padding:22px;margin-top:18px}
+.sucesso.mostrar{display:block}
+.sucesso h3{color:var(--verde-esc);margin-bottom:10px;font-size:20px}
+.sucesso .garantia{font-weight:700;margin:12px 0}
+.entrega{background:linear-gradient(160deg,var(--verde),var(--verde-esc));color:#fff;border-radius:24px;padding:24px;box-shadow:0 16px 36px rgba(8,76,62,.3)}
+.seguranca{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0 22px}
+.seguranca span{background:#fff;border:1.5px solid #f0e2cb;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;color:var(--verde-esc)}
+footer{background:#06342a;color:#cfe8e0;text-align:center;padding:32px 20px;font-size:14.5px}
+footer a{color:#ffd9cc;font-weight:700}
+
+.ajuda{color:var(--cinza);font-size:15px}
+.confianca{background:var(--creme);border:1px solid #f0e2cb;border-radius:14px;padding:13px 15px;font-size:15px;margin-top:18px}
+.recebedor{background:#e9f6f2;border:1.5px solid #bfe0d8;border-radius:14px;padding:13px 15px;margin:14px 0}
+.total-cartao{font-size:18px;margin:14px 0}
+details{margin:12px 0 16px}
+summary{cursor:pointer;font-weight:800;color:var(--verde-esc);padding:8px 0}
+.faixa-final{display:none;background:#fff3cd;border:2px solid var(--amarelo);border-radius:18px;padding:18px;margin-bottom:20px;text-align:center;box-shadow:0 12px 28px rgba(29,43,40,.14)}
+.faixa-final.mostrar{display:block}
+.faixa-final b{font-family:Nunito,Inter,sans-serif;font-size:20px;color:var(--verde-esc)}
+.faixa-final a{display:inline-block;margin-top:10px;font-weight:900;color:var(--verde)}
+.botao{min-height:58px}
+.ou{text-align:center;color:var(--cinza);font-family:Nunito,Inter,sans-serif;font-weight:900;margin:22px 0;font-size:17px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+input[aria-invalid="true"]{border-color:#c0392b}
+@media(max-width:520px){.resumo .corpo{flex-direction:column;align-items:flex-start}.resumo .preco{text-align:left}.resumo .por{font-size:32px}.card{padding:20px 18px}header h1{font-size:30px}}
+
+</style>
+<script>
+const PIXEL_ID = "1478885046972758"; // Pixel Filhote Educado
+function dispararEventoPixel(tipo, nome, dados){ if(!PIXEL_ID || !window.fbq) return; fbq(tipo, nome, dados || {}); }
+if(PIXEL_ID){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', PIXEL_ID); fbq('track','PageView'); }
+</script>
+</head>
+<body>
+<header style="background:linear-gradient(160deg,var(--verde),var(--verde-esc))">
+<div class="conteudo" style="padding:44px 0 30px"><div class="wrap">
+<span class="selo">🐾 Filhote Educado</span>
+<h1>Obrigada! Falta só um passo</h1>
+<p>Deixe seu nome e email para a gente enviar o seu material.</p>
+</div></div>
+</header>
+<section><div class="wrap">
+<form id="form-confirmacao" action="https://formsubmit.co/oneub.educacao@gmail.com" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Nova compra Filhote Educado">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="produto" value="Filhote Educado">
+<input type="hidden" name="valor" value="R$ 27,90">
+<div class="card">
+<h2>Para onde enviamos o material?</h2>
+<p>Preencha seu nome e o email onde você quer receber o pacote completo da Sofia.</p>
+<label for="campo-nome">Seu nome completo</label>
+<input id="campo-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Maria da Silva" required>
+<label for="campo-email">Seu melhor email</label>
+<input id="campo-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Ex.: maria@email.com" required>
+<label for="campo-forma">Como você pagou?</label>
+<select id="campo-forma" name="forma_de_pagamento" required>
+<option value="">Selecione</option>
+<option value="Pix">Pix</option>
+<option value="Cartão de crédito">Cartão de crédito</option>
+</select>
+<p style="margin-top:22px"><button class="botao" type="submit" id="botao-enviar">Enviar e receber meu kit 🐾</button></p>
+<div class="aviso" id="aviso" role="alert" aria-live="polite"></div>
+<p style="margin-top:16px">Ainda não pagou? <a href="pagamento.html">Volte para a página de pagamento</a>.</p>
+</div>
+</form>
+<div class="sucesso" id="sucesso" role="status">
+<h3>Recebido, obrigada pela confiança! 🐶</h3>
+<p id="sucesso-texto">Seu pedido já chegou para a gente.</p>
+<p class="garantia">Você recebe o pacote completo no seu email em até 48 horas após a confirmação do pagamento: guia completo de 30 dias da Sofia, vídeo-aulas, checklists imprimíveis e certificado de formatura do dia 30 com o nome do seu filhote. Se não receber em até 48 horas, devolvemos o seu dinheiro.</p>
+<p>Confira também a caixa de spam ou promoções do seu email e guarde o comprovante do pagamento.</p>
+<p style="margin-bottom:0">Precisou de ajuda? Fale conosco: <a href="mailto:oneub.educacao@gmail.com">oneub.educacao@gmail.com</a></p>
+</div>
+</div></section>
+<footer>
+<p><b>Fale conosco:</b> <a href="mailto:oneub.educacao@gmail.com">oneub.educacao@gmail.com</a></p>
+<p style="margin-top:8px">Compra segura. Pagamento por Pix ou cartão.</p>
+<p>Garantia de 7 dias conforme o Código de Defesa do Consumidor.</p>
+<p>Filhote Educado</p>
+</footer>
+
+<script>
+  var PRODUTO = "Filhote Educado";
+  var VALOR_TEXTO = "R$ 27,90";
+  var campoNome = document.getElementById("campo-nome");
+  var campoEmail = document.getElementById("campo-email");
+  var campoForma = document.getElementById("campo-forma");
+  var aviso = document.getElementById("aviso");
+  var form = document.getElementById("form-confirmacao");
+  try {
+    var formaSalva = localStorage.getItem("forma-pagamento-" + PRODUTO);
+    if (formaSalva) campoForma.value = formaSalva;
+  } catch (e) {}
+  function mostrarAviso(texto) { aviso.textContent = texto; aviso.classList.add("mostrar"); }
+  form.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    var nome = campoNome.value.trim();
+    var email = campoEmail.value.trim();
+    var forma = campoForma.value;
+    var botao = document.getElementById("botao-enviar");
+    if (!nome) { mostrarAviso("Falta só o seu nome para a gente saber para quem enviar o material."); campoNome.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mostrarAviso("Confira o email, por favor. É para ele que o material vai depois da confirmação do pagamento."); campoEmail.focus(); return; }
+    if (!forma) { mostrarAviso("Escolha como você pagou, Pix ou cartão."); campoForma.focus(); return; }
+    aviso.classList.remove("mostrar");
+    botao.disabled = true; botao.textContent = "Enviando...";
+    fetch("https://formsubmit.co/ajax/oneub.educacao@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: "Nova compra " + PRODUTO,
+        _template: "table",
+        _captcha: "false",
+        nome: nome,
+        email: email,
+        forma_de_pagamento: forma,
+        produto: PRODUTO,
+        valor: VALOR_TEXTO,
+        status: "Cliente informou que pagou"
+      })
+    }).then(function (resposta) {
+      if (!resposta.ok) throw new Error("falha no envio");
+      return resposta.json();
+    }).then(function (retorno) {
+      if (!retorno || (retorno.success !== "true" && retorno.success !== true)) throw new Error("envio nao confirmado");
+      dispararEventoPixel("track", "Purchase", {content_name: PRODUTO, value: 27.90, currency: "BRL", forma_pagamento: forma === "Pix" ? "pix" : "cartao"});
+      try { localStorage.removeItem("forma-pagamento-" + PRODUTO); } catch (e) {}
+      form.style.display = "none";
+      document.getElementById("sucesso-texto").textContent =
+        "Pronto, " + nome.split(" ")[0] + "! Seu pedido já chegou para a gente. Assim que o pagamento for confirmado, enviamos tudo para o email " + email + ".";
+      var sucesso = document.getElementById("sucesso");
+      sucesso.classList.add("mostrar");
+      sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () {
+      botao.disabled = false; botao.textContent = "Enviar e receber meu kit 🐾";
+      mostrarAviso("Ops, o envio não completou agora. Confira sua internet e toque no botão de novo para tentar outra vez. Seus dados continuam preenchidos aqui e o seu pagamento está guardado no comprovante, pode ficar tranquila.");
+    });
+  });
+</script>
+</body>
+</html>
