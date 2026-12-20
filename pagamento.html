@@ -156,7 +156,13 @@ if(PIXEL_ID){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.call
 
 <script>
   var PRODUTO = "Filhote Educado";
-  dispararEventoPixel("track", "InitiateCheckout", {content_name: PRODUTO, value: 27.90, currency: "BRL"});
+  (function () {
+    try {
+      if (sessionStorage.getItem("ic-" + PRODUTO)) return;
+      sessionStorage.setItem("ic-" + PRODUTO, "1");
+    } catch (e) {}
+    dispararEventoPixel("track", "InitiateCheckout", {content_name: PRODUTO, value: 27.90, currency: "BRL"});
+  })();
   function marcarForma(forma) {
     try { localStorage.setItem("forma-pagamento-" + PRODUTO, forma); } catch (e) {}
     dispararEventoPixel("track", "AddPaymentInfo", {content_name: PRODUTO, value: 27.90, currency: "BRL", forma_pagamento: forma === "Pix" ? "pix" : "cartao"});

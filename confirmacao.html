@@ -140,8 +140,54 @@ if(PIXEL_ID){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.call
     if (formaSalva) campoForma.value = formaSalva;
   } catch (e) {}
   function mostrarAviso(texto) { aviso.textContent = texto; aviso.classList.add("mostrar"); }
+  var enviando = false;
+  var purchaseDisparado = false;
+  var CHAVE_FILA = "compra-pendente-" + PRODUTO;
+  function salvarFila(dados) { try { localStorage.setItem(CHAVE_FILA, JSON.stringify(dados)); } catch (e) {} }
+  function limparFila(id) {
+    try {
+      var atual = JSON.parse(localStorage.getItem(CHAVE_FILA) || "null");
+      if (atual && atual.pedido_id === id) localStorage.removeItem(CHAVE_FILA);
+    } catch (e) {}
+  }
+  function tentarEnviar(dados, tentativa) {
+    tentativa = tentativa || 1;
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+    fetch("https://formsubmit.co/ajax/oneub.educacao@gmail.com", {
+      method: "POST",
+      keepalive: true,
+      signal: ctrl ? ctrl.signal : undefined,
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(dados)
+    }).then(function (resposta) {
+      if (timer) clearTimeout(timer);
+      if (!resposta.ok) throw new Error("falha no envio");
+      return resposta.json();
+    }).then(function (retorno) {
+      if (!retorno || (retorno.success !== "true" && retorno.success !== true)) throw new Error("envio nao confirmado");
+      limparFila(dados.pedido_id);
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      if (tentativa < 6) {
+        setTimeout(function () { tentarEnviar(dados, tentativa + 1); }, Math.min(60000, 5000 * Math.pow(2, tentativa - 1)));
+      } else {
+        var sucesso = document.getElementById("sucesso");
+        var texto = document.getElementById("sucesso-texto");
+        if (sucesso && texto && sucesso.classList.contains("mostrar") && texto.textContent.indexOf("oneub.educacao@gmail.com") === -1) {
+          texto.textContent += " Se o material não chegar, escreva para oneub.educacao@gmail.com com o seu comprovante que resolvemos na hora.";
+        }
+      }
+    });
+  }
+  // Se uma compra anterior ficou pendente neste aparelho, retoma o envio agora.
+  try {
+    var pendente = JSON.parse(localStorage.getItem(CHAVE_FILA) || "null");
+    if (pendente && pendente.pedido_id) tentarEnviar(pendente, 1);
+  } catch (e) {}
   form.addEventListener("submit", function (evento) {
     evento.preventDefault();
+    if (enviando) return;
     var nome = campoNome.value.trim();
     var email = campoEmail.value.trim();
     var forma = campoForma.value;
@@ -149,39 +195,36 @@ if(PIXEL_ID){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.call
     if (!nome) { mostrarAviso("Falta só o seu nome para a gente saber para quem enviar o material."); campoNome.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { mostrarAviso("Confira o email, por favor. É para ele que o material vai depois da confirmação do pagamento."); campoEmail.focus(); return; }
     if (!forma) { mostrarAviso("Escolha como você pagou, Pix ou cartão."); campoForma.focus(); return; }
+    enviando = true;
     aviso.classList.remove("mostrar");
-    botao.disabled = true; botao.textContent = "Enviando...";
-    fetch("https://formsubmit.co/ajax/oneub.educacao@gmail.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: "Nova compra " + PRODUTO,
-        _template: "table",
-        _captcha: "false",
-        nome: nome,
-        email: email,
-        forma_de_pagamento: forma,
-        produto: PRODUTO,
-        valor: VALOR_TEXTO,
-        status: "Cliente informou que pagou"
-      })
-    }).then(function (resposta) {
-      if (!resposta.ok) throw new Error("falha no envio");
-      return resposta.json();
-    }).then(function (retorno) {
-      if (!retorno || (retorno.success !== "true" && retorno.success !== true)) throw new Error("envio nao confirmado");
+    botao.disabled = true; botao.textContent = "Recebido!";
+    var dados = {
+      _subject: "Nova compra " + PRODUTO,
+      _template: "table",
+      _captcha: "false",
+      nome: nome,
+      email: email,
+      forma_de_pagamento: forma,
+      produto: PRODUTO,
+      valor: VALOR_TEXTO,
+      status: "Cliente informou que pagou",
+      pedido_id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8)
+    };
+    // Guarda no aparelho e envia em segundo plano com novas tentativas:
+    // a tela de sucesso não espera a resposta lenta do serviço de email.
+    salvarFila(dados);
+    tentarEnviar(dados, 1);
+    if (!purchaseDisparado) {
+      purchaseDisparado = true;
       dispararEventoPixel("track", "Purchase", {content_name: PRODUTO, value: 27.90, currency: "BRL", forma_pagamento: forma === "Pix" ? "pix" : "cartao"});
-      try { localStorage.removeItem("forma-pagamento-" + PRODUTO); } catch (e) {}
-      form.style.display = "none";
-      document.getElementById("sucesso-texto").textContent =
-        "Pronto, " + nome.split(" ")[0] + "! Seu pedido já chegou para a gente. Assim que o pagamento for confirmado, enviamos tudo para o email " + email + ".";
-      var sucesso = document.getElementById("sucesso");
-      sucesso.classList.add("mostrar");
-      sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
-    }).catch(function () {
-      botao.disabled = false; botao.textContent = "Enviar e receber meu kit 🐾";
-      mostrarAviso("Ops, o envio não completou agora. Confira sua internet e toque no botão de novo para tentar outra vez. Seus dados continuam preenchidos aqui e o seu pagamento está guardado no comprovante, pode ficar tranquila.");
-    });
+    }
+    try { localStorage.removeItem("forma-pagamento-" + PRODUTO); } catch (e) {}
+    form.style.display = "none";
+    document.getElementById("sucesso-texto").textContent =
+      "Pronto, " + nome.split(" ")[0] + "! Recebemos os seus dados. Assim que o pagamento for confirmado, enviamos tudo para o email " + email + ".";
+    var sucesso = document.getElementById("sucesso");
+    sucesso.classList.add("mostrar");
+    sucesso.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 </script>
 </body>

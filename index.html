@@ -447,7 +447,6 @@ if(PIXEL_ID){ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.call
 
 <script>
 dispararEventoPixel('track','ViewContent',{content_name:'Filhote Educado',value:27.90,currency:'BRL'});
-document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){dispararEventoPixel('track','InitiateCheckout',{content_name:'Filhote Educado',value:27.90,currency:'BRL'});});});
 var video=document.getElementById('video-sofia'),marcas={};
 if(video){video.addEventListener('play',function(){dispararEventoPixel('trackCustom','VideoPlay');});
 video.addEventListener('timeupdate',function(){if(!video.duration)return;var p=video.currentTime/video.duration;if(p>=0.5&&!marcas.v50){marcas.v50=1;dispararEventoPixel('trackCustom','Video50');}});
